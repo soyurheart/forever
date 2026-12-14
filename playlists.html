@@ -6,28 +6,17 @@
 <title>플레이리스트</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
-  #box { position: absolute; top: 0; left: 0; width: 350px; height: 384px;
-         display: flex; flex-direction: column; gap: 4px; transform-origin: top left; }
-  iframe { display: block; width: 350px; height: 190px; border: 0; border-radius: 12px; }
+  body { display: flex; flex-direction: column; gap: 4px; }
+  /* 너비는 블록을 따라가고, 높이는 두 개가 절반씩 나눠 가짐 */
+  iframe { display: block; flex: 1 1 0; width: 100%; min-height: 80px; border: 0; border-radius: 12px; }
 </style>
 </head>
 <body>
-  <div id="box">
-    <iframe title="플레이리스트 1"
-      src="https://open.spotify.com/embed/playlist/6TuiYCNgFnCt9fBooFIizl"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-    <iframe title="플레이리스트 2"
-      src="https://open.spotify.com/embed/playlist/7Dyvc0IHF0fUGtqLeMC8en"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-  </div>
-<script>
-  // 블록의 너비와 높이에 맞춰 두 플레이어를 함께 확대·축소
-  function fit() {
-    var s = Math.min(innerWidth / 350, innerHeight / 384);
-    document.getElementById('box').style.transform = 'scale(' + s + ')';
-  }
-  addEventListener('resize', fit);
-  fit();
-</script>
+  <iframe title="플레이리스트 1"
+    src="https://open.spotify.com/embed/playlist/6TuiYCNgFnCt9fBooFIizl"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <iframe title="플레이리스트 2"
+    src="https://open.spotify.com/embed/playlist/7Dyvc0IHF0fUGtqLeMC8en"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 </body>
 </html>
